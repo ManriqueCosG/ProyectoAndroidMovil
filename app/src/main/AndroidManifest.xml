@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <queries>
 
         <intent>
@@ -11,23 +13,20 @@
 
         <intent>
             <action android:name="android.intent.action.VIEW" />
-
             <category android:name="android.intent.category.BROWSABLE" />
-
             <data android:scheme="https" />
         </intent>
 
         <intent>
             <action android:name="android.intent.action.VIEW" />
-
             <data android:scheme="geo" />
         </intent>
 
         <intent>
             <action android:name="android.intent.action.SEND" />
-
             <data android:mimeType="text/plain" />
         </intent>
+
     </queries>
 
     <application
@@ -39,30 +38,38 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ExamenUT2_CosManrique">
+
         <activity
             android:name=".Ajustes"
             android:exported="false" />
+
         <activity
             android:name=".Nueva"
             android:exported="false" />
+
         <activity
             android:name=".Ficha"
             android:exported="false" />
+
         <activity
             android:name=".Ruta"
             android:exported="false" />
+
         <activity
             android:name=".Inicio"
             android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity> <!-- Actividad principal -->
+
+        </activity>
+
         <activity
             android:name=".MainActivity"
             android:exported="false" />
+
     </application>
 
 </manifest>

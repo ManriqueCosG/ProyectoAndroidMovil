@@ -3,6 +3,12 @@ package com.example.examenut2_cosmanrique;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.Context;
+import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.NetworkRequest;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -23,6 +29,9 @@ public class Inicio extends AppCompatActivity {
     private TextView tvConexion;
     private ProgressBar progresoRuta;
     private Button btnVerRuta;
+
+    private ConnectivityManager connectivityManager;
+    private ConnectivityManager.NetworkCallback networkCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,11 +56,16 @@ public class Inicio extends AppCompatActivity {
             startActivity(intent);
         });
 
+        connectivityManager =
+                (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+
+        comprobarConexion();
+        registrarCambiosConexion();
 
         SharedPreferences preferences = getSharedPreferences("MisAjustes", MODE_PRIVATE);
         String nombre = preferences.getString("nombre_usuario", "Lucía");
@@ -75,6 +89,90 @@ public class Inicio extends AppCompatActivity {
 
         progresoRuta.setMax(totalBares);
         progresoRuta.setProgress(baresCompletados);
+    }
+
+    private void comprobarConexion() {
+
+        Network network = connectivityManager.getActiveNetwork();
+
+        if (network != null) {
+
+            NetworkCapabilities capabilities =
+                    connectivityManager.getNetworkCapabilities(network);
+
+            if (capabilities != null &&
+                    capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                    capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
+
+                if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+
+                    tvConexion.setText("● Conectado por Wi-Fi");
+                    tvConexion.setTextColor(Color.parseColor("#388E3C"));
+
+                } else if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+
+                    tvConexion.setText("● Conectado por datos móviles");
+                    tvConexion.setTextColor(Color.parseColor("#388E3C"));
+
+                } else {
+
+                    tvConexion.setText("● Conectado a otra red");
+                    tvConexion.setTextColor(Color.parseColor("#388E3C"));
+                }
+
+            } else {
+
+                tvConexion.setText("● Sin conexión: la web del bar no estará disponible");
+                tvConexion.setTextColor(Color.RED);
+            }
+
+        } else {
+
+            tvConexion.setText("● Sin conexión: la web del bar no estará disponible");
+            tvConexion.setTextColor(Color.RED);
+        }
+    }
+
+    private void registrarCambiosConexion() {
+
+        if (networkCallback != null) {
+            return;
+        }
+
+        NetworkRequest request = new NetworkRequest.Builder()
+                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .build();
+
+        networkCallback = new ConnectivityManager.NetworkCallback() {
+
+            @Override
+            public void onAvailable(Network network) {
+                runOnUiThread(() -> comprobarConexion());
+            }
+
+            @Override
+            public void onLost(Network network) {
+                runOnUiThread(() -> comprobarConexion());
+            }
+
+            @Override
+            public void onCapabilitiesChanged(Network network,
+                                              NetworkCapabilities capabilities) {
+                runOnUiThread(() -> comprobarConexion());
+            }
+        };
+
+        connectivityManager.registerNetworkCallback(request, networkCallback);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        if (connectivityManager != null && networkCallback != null) {
+            connectivityManager.unregisterNetworkCallback(networkCallback);
+            networkCallback = null;
+        }
     }
 
     @Override
@@ -117,5 +215,4 @@ public class Inicio extends AppCompatActivity {
 
         return super.onOptionsItemSelected(item);
     }
-
 }

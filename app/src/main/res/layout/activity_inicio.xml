@@ -78,7 +78,6 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv1" />
 
-                <!-- PROGRESO -->
                 <TextView
                     android:id="@+id/tvProgreso"
                     android:layout_width="wrap_content"
