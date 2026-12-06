@@ -124,7 +124,7 @@
         app:layout_constraintTop_toBottomOf="@+id/cardProducto">
 
         <Button
-            android:id="@+id/button"
+            android:id="@+id/btnLlamar"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_row="0"
@@ -134,7 +134,7 @@
             android:text="LLAMAR" />
 
         <Button
-            android:id="@+id/button2"
+            android:id="@+id/btnWeb"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_row="0"
@@ -144,7 +144,7 @@
             android:text="WEB" />
 
         <Button
-            android:id="@+id/button3"
+            android:id="@+id/btnComoLlegar"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_row="1"
@@ -154,7 +154,7 @@
             android:text="COMO LLEGAR" />
 
         <Button
-            android:id="@+id/button4"
+            android:id="@+id/btnCompartir"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_row="1"
