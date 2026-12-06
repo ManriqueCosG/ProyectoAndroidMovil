@@ -192,6 +192,7 @@ public class Inicio extends AppCompatActivity {
             startActivity(intent);
             return true;
 
+
         } else if (id == R.id.opcion_acerca) {
 
             new AlertDialog.Builder(this)
