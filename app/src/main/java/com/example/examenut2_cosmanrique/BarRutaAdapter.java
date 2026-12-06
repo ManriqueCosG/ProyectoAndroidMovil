@@ -43,7 +43,6 @@ public class BarRutaAdapter extends RecyclerView.Adapter<BarRutaAdapter.BarViewH
         holder.txtNombreProducto.setText(barActual.nombre);
         holder.txtDescripcionProducto.setText(barActual.tapa);
 
-        // MOSTRAR U OCULTAR CORAZÓN (ME GUSTA) Y CHECK (RESEÑADO)
         holder.btnFavorito.setVisibility(barActual.meGusta ? View.VISIBLE : View.GONE);
         holder.txtValoracionProducto.setVisibility(barActual.resenado ? View.VISIBLE : View.GONE);
 

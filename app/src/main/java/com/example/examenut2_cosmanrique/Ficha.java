@@ -42,7 +42,6 @@ public class Ficha extends AppCompatActivity {
                     resenado = true;
                     meGusta = nuevoMeGusta;
 
-                    // NOTIFICAR A RUTA DE LOS CAMBIOS (PARA EL CHECK Y EL CORAZÓN)
                     Intent resultIntent = new Intent();
                     resultIntent.putExtra("position", position);
                     resultIntent.putExtra("resenado", resenado);
@@ -55,10 +54,8 @@ public class Ficha extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // CARGAR EL XML
         setContentView(R.layout.activity_ficha);
 
-        // RECUPERAR LOS ELEMENTOS
         tvNombre = findViewById(R.id.txtNombreProducto);
         tvDescripcion = findViewById(R.id.txtDescripcionProducto);
         tvPrecio = findViewById(R.id.txtPrecioProducto);
@@ -70,7 +67,6 @@ public class Ficha extends AppCompatActivity {
         btnCompartir = findViewById(R.id.btnCompartir);
         btnEscribirResena = findViewById(R.id.btnEscribirResena);
 
-        // RECUPERAR LOS DATOS DEL INTENT
         position = getIntent().getIntExtra("position", -1);
         String nombre = getIntent().getStringExtra("nombre");
         String tapa = getIntent().getStringExtra("tapa");
@@ -79,12 +75,10 @@ public class Ficha extends AppCompatActivity {
         resenado = getIntent().getBooleanExtra("resenado", false);
         meGusta = getIntent().getBooleanExtra("meGusta", false);
 
-        // MOSTRAR LOS DATOS
         tvNombre.setText(nombre);
         tvDescripcion.setText(descripcion);
         tvPrecio.setText(precio);
 
-        // 1. INTENT IMPLÍCITO: LLAMAR
         btnLlamar.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_DIAL);
             intent.setData(Uri.parse("tel:912345678"));
@@ -96,7 +90,6 @@ public class Ficha extends AppCompatActivity {
             }
         });
 
-        // 2. INTENT IMPLÍCITO: ABRIR WEB
         btnWeb.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com"));
 
@@ -107,7 +100,6 @@ public class Ficha extends AppCompatActivity {
             }
         });
 
-        // 3. INTENT IMPLÍCITO: CÓMO LLEGAR (MAPAS)
         btnComoLlegar.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=Madrid"));
 
@@ -118,7 +110,6 @@ public class Ficha extends AppCompatActivity {
             }
         });
 
-        // 4. INTENT IMPLÍCITO: COMPARTIR
         btnCompartir.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("text/plain");
@@ -133,7 +124,6 @@ public class Ficha extends AppCompatActivity {
             }
         });
 
-        // 5. INTENT EXPLÍCITO: ESCRIBIR RESEÑA (ABRIR NUEVA.CLASS ESPERANDO RESULTADO)
         btnEscribirResena.setOnClickListener(v -> {
             Intent intent = new Intent(Ficha.this, Nueva.class);
             intent.putExtra("tapa", tapa);

@@ -2,17 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permiso para notificaciones en Android 13+ (API 33+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Declaración de Queries para visibilidad de paquetes (Android 11+ / API 30+) -->
     <queries>
 
-        <!-- Intent de llamada telefónica (tel:) -->
         <intent>
             <action android:name="android.intent.action.DIAL" />
         </intent>
 
-        <!-- Intent de navegación web (http / https) -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
 
@@ -21,14 +17,12 @@
             <data android:scheme="https" />
         </intent>
 
-        <!-- Intent de mapa (geo:) -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
 
             <data android:scheme="geo" />
         </intent>
 
-        <!-- Intent de compartir texto (text/plain) -->
         <intent>
             <action android:name="android.intent.action.SEND" />
 
