@@ -1,4 +1,3 @@
-
 package com.example.examenut2_cosmanrique;
 
 import android.content.Intent;
@@ -8,6 +7,8 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class Ficha extends AppCompatActivity {
@@ -16,11 +17,39 @@ public class Ficha extends AppCompatActivity {
     TextView tvNombre;
     TextView tvDescripcion;
     TextView tvPrecio;
+    TextView tvResumen;
 
     Button btnLlamar;
     Button btnWeb;
     Button btnComoLlegar;
     Button btnCompartir;
+    Button btnEscribirResena;
+
+    int position = -1;
+    boolean resenado = false;
+    boolean meGusta = false;
+
+    private final ActivityResultLauncher<Intent> resenaLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    String resumen = result.getData().getStringExtra("resumen");
+                    boolean nuevoMeGusta = result.getData().getBooleanExtra("meGusta", false);
+
+                    if (resumen != null) {
+                        tvResumen.setText(resumen);
+                    }
+
+                    resenado = true;
+                    meGusta = nuevoMeGusta;
+
+                    // NOTIFICAR A RUTA DE LOS CAMBIOS (PARA EL CHECK Y EL CORAZÓN)
+                    Intent resultIntent = new Intent();
+                    resultIntent.putExtra("position", position);
+                    resultIntent.putExtra("resenado", resenado);
+                    resultIntent.putExtra("meGusta", meGusta);
+                    setResult(RESULT_OK, resultIntent);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,16 +62,22 @@ public class Ficha extends AppCompatActivity {
         tvNombre = findViewById(R.id.txtNombreProducto);
         tvDescripcion = findViewById(R.id.txtDescripcionProducto);
         tvPrecio = findViewById(R.id.txtPrecioProducto);
+        tvResumen = findViewById(R.id.textView);
 
         btnLlamar = findViewById(R.id.btnLlamar);
         btnWeb = findViewById(R.id.btnWeb);
         btnComoLlegar = findViewById(R.id.btnComoLlegar);
         btnCompartir = findViewById(R.id.btnCompartir);
+        btnEscribirResena = findViewById(R.id.btnEscribirResena);
 
         // RECUPERAR LOS DATOS DEL INTENT
+        position = getIntent().getIntExtra("position", -1);
         String nombre = getIntent().getStringExtra("nombre");
+        String tapa = getIntent().getStringExtra("tapa");
         String descripcion = getIntent().getStringExtra("descripcion");
         String precio = getIntent().getStringExtra("precio");
+        resenado = getIntent().getBooleanExtra("resenado", false);
+        meGusta = getIntent().getBooleanExtra("meGusta", false);
 
         // MOSTRAR LOS DATOS
         tvNombre.setText(nombre);
@@ -96,6 +131,14 @@ public class Ficha extends AppCompatActivity {
             } else {
                 Toast.makeText(this, "No hay aplicación para compartir", Toast.LENGTH_SHORT).show();
             }
+        });
+
+        // 5. INTENT EXPLÍCITO: ESCRIBIR RESEÑA (ABRIR NUEVA.CLASS ESPERANDO RESULTADO)
+        btnEscribirResena.setOnClickListener(v -> {
+            Intent intent = new Intent(Ficha.this, Nueva.class);
+            intent.putExtra("tapa", tapa);
+            intent.putExtra("precio", precio);
+            resenaLauncher.launch(intent);
         });
 
     }

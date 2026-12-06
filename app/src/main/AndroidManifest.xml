@@ -2,8 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permiso para notificaciones en Android 13+ (API 33+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Declaración de Queries para visibilidad de paquetes (Android 11+ / API 30+) -->
     <queries>
+
         <!-- Intent de llamada telefónica (tel:) -->
         <intent>
             <action android:name="android.intent.action.DIAL" />
@@ -12,19 +15,23 @@
         <!-- Intent de navegación web (http / https) -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
+
             <category android:name="android.intent.category.BROWSABLE" />
+
             <data android:scheme="https" />
         </intent>
 
         <!-- Intent de mapa (geo:) -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
+
             <data android:scheme="geo" />
         </intent>
 
         <!-- Intent de compartir texto (text/plain) -->
         <intent>
             <action android:name="android.intent.action.SEND" />
+
             <data android:mimeType="text/plain" />
         </intent>
     </queries>
@@ -38,6 +45,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ExamenUT2_CosManrique">
+        <activity
+            android:name=".Ajustes"
+            android:exported="false" />
         <activity
             android:name=".Nueva"
             android:exported="false" />

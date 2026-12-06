@@ -9,7 +9,6 @@
 
     android:background="@color/fondo_app">
 
-    <!-- TOOLBAR -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
@@ -29,7 +28,6 @@
 
     </androidx.appcompat.widget.Toolbar>
 
-    <!-- LISTA DE BARES -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerRuta"
         android:layout_width="0dp"

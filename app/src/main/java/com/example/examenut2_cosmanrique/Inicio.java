@@ -1,18 +1,18 @@
+
 package com.example.examenut2_cosmanrique;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-
-import com.example.examenut2_cosmanrique.R;
 
 public class Inicio extends AppCompatActivity {
 
@@ -47,21 +47,50 @@ public class Inicio extends AppCompatActivity {
 
         // EVENTO DEL BOTÓN VER RUTA
         btnVerRuta.setOnClickListener(v -> {
-
             Intent intent = new Intent(Inicio.this, Ruta.class);
-
             startActivity(intent);
-
         });
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // LEER EL NOMBRE GUARDADO EN SHAREDPREFERENCES
+        SharedPreferences preferences = getSharedPreferences("MisAjustes", MODE_PRIVATE);
+        String nombre = preferences.getString("nombre_usuario", "Lucía");
+
+        tv1.setText("¡Hola, " + nombre + "!");
+
+        // RECUPERAR EL PROGRESO DE LA RUTA
+        SharedPreferences progreso = getSharedPreferences("ProgresoRuta", MODE_PRIVATE);
+
+        // OBTENER EL NUMERO TOTAL DE BARES
+        String[] nombres = getResources().getStringArray(R.array.bar_nombres);
+        int totalBares = nombres.length;
+
+        // CONTAR LOS BARES RESEÑADOS
+        int baresCompletados = 0;
+
+        for (int i = 0; i < totalBares; i++) {
+            if (progreso.getBoolean("bar_" + i, false)) {
+                baresCompletados++;
+            }
+        }
+
+        // ACTUALIZAR EL TEXTO DEL PROGRESO
+        tvProgreso.setText("Ruta: " + baresCompletados + " de " + totalBares + " bares");
+
+        // ACTUALIZAR LA BARRA DE PROGRESO
+        progresoRuta.setMax(totalBares);
+        progresoRuta.setProgress(baresCompletados);
     }
 
     // CREAR EL MENU DE LA TOOLBAR
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-
         getMenuInflater().inflate(R.menu.menu_principal, menu);
-
         return true;
     }
 
@@ -73,31 +102,30 @@ public class Inicio extends AppCompatActivity {
 
         if (id == R.id.opcion_ajustes) {
 
-            Toast.makeText(
-                    this,
-                    "Ajustes",
-                    Toast.LENGTH_SHORT
-            ).show();
-
+            // NAVEGAR A LA ACTIVIDAD AJUSTES
+            Intent intent = new Intent(Inicio.this, Ajustes.class);
+            startActivity(intent);
             return true;
 
         } else if (id == R.id.opcion_acerca) {
 
-            Toast.makeText(
-                    this,
-                    "Acerca de GastroVote",
-                    Toast.LENGTH_SHORT
-            ).show();
+            // MOSTRAR DIALOGO DE INFORMACION CON ALERTDIALOG
+            new AlertDialog.Builder(this)
+                    .setTitle("Acerca de GastroVote")
+                    .setMessage("Aplicación: GastroVote\nVersión: 1.0.0\nDesarrollador: Cos Manrique")
+                    .setIcon(R.drawable.icono_gastrovote)
+                    .setPositiveButton("Aceptar", null)
+                    .show();
 
             return true;
 
         } else if (id == R.id.opcion_compartir) {
 
-            Toast.makeText(
-                    this,
-                    "Compartir GastroVote",
-                    Toast.LENGTH_SHORT
-            ).show();
+            // INTENT IMPLICITO PARA COMPARTIR
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            intent.putExtra(Intent.EXTRA_TEXT, "¡Descubre la app GastroVote y disfruta de la ruta de la tapa!");
+            startActivity(Intent.createChooser(intent, "Compartir GastroVote con..."));
 
             return true;
         }

@@ -221,7 +221,6 @@ public class MainActivity extends AppCompatActivity {
                     barActual.precio.replace("€", "").replace(",", ".").trim()
             );
 
-            // Calcular precio según el tamaño
             double precio = precioBase;
 
             if (seleccionado == R.id.rbTapa) {

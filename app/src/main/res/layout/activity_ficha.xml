@@ -211,10 +211,12 @@
     </androidx.cardview.widget.CardView>
 
     <Button
+        android:id="@+id/btnEscribirResena"
         style="@style/brojo"
         android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginTop="44dp"
-        android:text="MI NUEVO BOTÓN"
+        android:text="Escribir reseña"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"

@@ -1,7 +1,5 @@
-
 package com.example.examenut2_cosmanrique;
 
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,61 +12,53 @@ import java.util.ArrayList;
 
 public class BarRutaAdapter extends RecyclerView.Adapter<BarRutaAdapter.BarViewHolder> {
 
-    // LISTA DE BARES
-    ArrayList<Bar> bares;
+    public interface OnBarClickListener {
+        void onBarClick(Bar bar, int position);
+    }
 
-    // CONSTRUCTOR
+    ArrayList<Bar> bares;
+    OnBarClickListener listener;
+
     public BarRutaAdapter(ArrayList<Bar> bares) {
         this.bares = bares;
     }
 
-    // CREAR LA TARJETA
+    public BarRutaAdapter(ArrayList<Bar> bares, OnBarClickListener listener) {
+        this.bares = bares;
+        this.listener = listener;
+    }
+
     @NonNull
     @Override
     public BarViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_bar_ruta, parent, false);
-
         return new BarViewHolder(vista);
     }
 
-    // COLOCAR LOS DATOS EN LA TARJETA
     @Override
     public void onBindViewHolder(@NonNull BarViewHolder holder, int position) {
-
         Bar barActual = bares.get(position);
 
         holder.txtNombreProducto.setText(barActual.nombre);
-
         holder.txtDescripcionProducto.setText(barActual.tapa);
 
-        // DETECTAR CUANDO PULSAMOS UNA TARJETA
+        // MOSTRAR U OCULTAR CORAZÓN (ME GUSTA) Y CHECK (RESEÑADO)
+        holder.btnFavorito.setVisibility(barActual.meGusta ? View.VISIBLE : View.GONE);
+        holder.txtValoracionProducto.setVisibility(barActual.resenado ? View.VISIBLE : View.GONE);
+
         holder.itemView.setOnClickListener(v -> {
-
-            // CREAR EL INTENT
-            Intent intent = new Intent(v.getContext(), Ficha.class);
-
-            // ENVIAR LOS DATOS DEL BAR
-            intent.putExtra("nombre", barActual.nombre);
-            intent.putExtra("tapa", barActual.tapa);
-            intent.putExtra("descripcion", barActual.descripcion);
-            intent.putExtra("precio", barActual.precio);
-
-            // ABRIR LA ACTIVITY
-            v.getContext().startActivity(intent);
-
+            if (listener != null) {
+                listener.onBarClick(barActual, position);
+            }
         });
-
     }
 
-    // NUMERO DE ELEMENTOS
     @Override
     public int getItemCount() {
         return bares.size();
     }
 
-    // VINCULAR LOS ELEMENTOS DEL XML
     public static class BarViewHolder extends RecyclerView.ViewHolder {
 
         TextView txtNombreProducto;
@@ -80,11 +70,8 @@ public class BarRutaAdapter extends RecyclerView.Adapter<BarRutaAdapter.BarViewH
             super(itemView);
 
             txtNombreProducto = itemView.findViewById(R.id.txtNombreProducto);
-
             txtDescripcionProducto = itemView.findViewById(R.id.txtDescripcionProducto);
-
             btnFavorito = itemView.findViewById(R.id.btnFavorito);
-
             txtValoracionProducto = itemView.findViewById(R.id.txtValoracionProducto);
         }
     }
