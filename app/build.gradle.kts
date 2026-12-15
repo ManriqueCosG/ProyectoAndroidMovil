@@ -36,6 +36,10 @@ android {
 }
 
 dependencies {
+    val roomVersion = "2.8.5"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    annotationProcessor("androidx.room:room-compiler:$roomVersion")
+
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.cardview)
@@ -43,6 +47,7 @@ dependencies {
     implementation(libs.material)
 
     implementation("com.google.android.material:material:1.12.0")
+    implementation(libs.room.common.jvm)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
