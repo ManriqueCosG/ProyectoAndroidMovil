@@ -20,6 +20,10 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.example.examenut2_cosmanrique.database.GastroVoteRepositorio;
+import com.example.examenut2_cosmanrique.database.clases.Bar;
+import com.example.examenut2_cosmanrique.database.clases.RutaR;
+
 public class Inicio extends AppCompatActivity {
 
     private Toolbar toolbar;
@@ -32,6 +36,8 @@ public class Inicio extends AppCompatActivity {
 
     private ConnectivityManager connectivityManager;
     private ConnectivityManager.NetworkCallback networkCallback;
+
+    private GastroVoteRepositorio repo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,12 +58,14 @@ public class Inicio extends AppCompatActivity {
         btnVerRuta = findViewById(R.id.btnVerRuta);
 
         btnVerRuta.setOnClickListener(v -> {
-            Intent intent = new Intent(Inicio.this, Ruta.class);
+            Intent intent = new Intent(Inicio.this, RutaR.class);
             startActivity(intent);
         });
 
         connectivityManager =
                 (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        repo = new GastroVoteRepositorio(this);
     }
 
     @Override
@@ -66,6 +74,8 @@ public class Inicio extends AppCompatActivity {
 
         comprobarConexion();
         registrarCambiosConexion();
+
+        insertarElementosPrueba();
 
         SharedPreferences preferences = getSharedPreferences("MisAjustes", MODE_PRIVATE);
         String nombre = preferences.getString("nombre_usuario", "Lucía");
@@ -89,6 +99,65 @@ public class Inicio extends AppCompatActivity {
 
         progresoRuta.setMax(totalBares);
         progresoRuta.setProgress(baresCompletados);
+    }
+
+    public void insertarElementosPrueba() {
+
+        repo.insertarBar(new Bar("Bar El Gato", "Marinera",
+                        "Rosquilla with Russian salad and anchovy", "2.50 €", false, false),
+                new Runnable() {
+                    @Override
+                    public void run() { }
+                });
+
+        repo.insertarBar(new Bar("Bar La Plaza", "Patatas bravas",
+                        "Fried potatoes with homemade spicy sauce", "3.00 €", false, false),
+                new Runnable() {
+                    @Override
+                    public void run() { }
+                });
+
+        repo.insertarBar(new Bar("Bar Central", "Matrimonio",
+                        "Anchovy and vinegar-cured anchovy on bread", "2.80 €", false, false),
+                new Runnable() {
+                    @Override
+                    public void run() { }
+                });
+
+        repo.insertarBar(new Bar("Bar Deportivo", "Caballito",
+                        "Breaded and fried prawn", "2.50 €", false, false),
+                new Runnable() {
+                    @Override
+                    public void run() { }
+                });
+
+        repo.insertarBar(new Bar("Bar Avenida", "Zarangollo",
+                        "Scrambled courgette, onion and egg", "3.50 €", false, false),
+                new Runnable() {
+                    @Override
+                    public void run() { }
+                });
+
+        repo.insertarBar(new Bar("Bar Murcia", "Michirones",
+                        "Broad beans cooked with ham and chorizo", "4.00 €", false, false),
+                new Runnable() {
+                    @Override
+                    public void run() { }
+                });
+
+        repo.insertarBar(new Bar("Bar España", "Bicicleta",
+                        "Rosquilla with Russian salad", "2.00 €", false, false),
+                new Runnable() {
+                    @Override
+                    public void run() { }
+                });
+
+        repo.insertarBar(new Bar("Bar Nuevo", "Pulpo al horno",
+                        "Roasted octopus with olive oil and lemon", "4.50 €", false, false),
+                new Runnable() {
+                    @Override
+                    public void run() { }
+                });
     }
 
     private void comprobarConexion() {

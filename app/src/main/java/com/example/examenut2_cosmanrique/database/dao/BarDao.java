@@ -17,7 +17,7 @@ import java.util.List;
 @Dao
 public interface BarDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    public void insertUsers(Bar... bars);
+    public void insertBar(Bar... bars);
     @Update
     public void actualizar (Bar... bars);
     @Delete

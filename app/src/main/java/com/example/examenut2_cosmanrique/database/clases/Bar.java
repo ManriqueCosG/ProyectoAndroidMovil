@@ -9,11 +9,10 @@ public class Bar {
 
     @PrimaryKey(autoGenerate = true)
     public int barId;
-
     public String nombre;
     public String tapa;
     public String descripcion;
-    public double precio;
+    public String precio;
     public boolean resenado;
     public boolean meGusta;
 
@@ -24,7 +23,7 @@ public class Bar {
     // Constructor para crear bares desde nuestra aplicación
     @Ignore
     public Bar(String nombre, String tapa, String descripcion,
-               double precio, boolean resenado, boolean meGusta) {
+               String precio, boolean resenado, boolean meGusta) {
 
         this.nombre = nombre;
         this.tapa = tapa;
@@ -32,5 +31,21 @@ public class Bar {
         this.precio = precio;
         this.resenado = resenado;
         this.meGusta = meGusta;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getTapa() {
+        return tapa;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public String getPrecio() {
+        return precio;
     }
 }

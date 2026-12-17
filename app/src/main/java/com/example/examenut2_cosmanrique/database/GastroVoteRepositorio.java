@@ -78,7 +78,29 @@ public class GastroVoteRepositorio {
             handler.post(() -> callback.accept(seleccionado));
 
         });
-
-
     }
+
+    public void insertarBar(final Bar bar, final Runnable alTerminar) {
+        executor.execute(() -> {
+            barDao.insertBar(bar);
+            handler.post(alTerminar);
+
+        });
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
