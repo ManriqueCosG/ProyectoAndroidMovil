@@ -18,6 +18,10 @@ import java.util.List;
 public interface BarDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     public void insertBar(Bar... bars);
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    public long insert(Bar bar);
+
     @Update
     public void actualizar (Bar... bars);
     @Delete

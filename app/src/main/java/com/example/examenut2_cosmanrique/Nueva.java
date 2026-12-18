@@ -21,6 +21,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.examenut2_cosmanrique.database.GastroVoteRepositorio;
+import com.example.examenut2_cosmanrique.database.clases.Resena;
+
 public class Nueva extends AppCompatActivity {
 
     Toolbar toolbar;
@@ -34,6 +37,7 @@ public class Nueva extends AppCompatActivity {
     EditText etOpinion;
     Button btnLimpiar, btnPublicar;
 
+    int barId = -1;
     String tapa = "";
     String precioStr = "0";
 
@@ -96,6 +100,7 @@ public class Nueva extends AppCompatActivity {
         btnPublicar = findViewById(R.id.btnPublicar);
 
         if (getIntent() != null) {
+            barId = getIntent().getIntExtra("barId", -1);
             tapa = getIntent().getStringExtra("tapa");
             precioStr = getIntent().getStringExtra("precio");
         }
@@ -248,13 +253,31 @@ public class Nueva extends AppCompatActivity {
                     + getString(R.string.resumen_etiquetas, etiquetas) + "\n"
                     + getString(R.string.resumen_comentario, comentario);
 
-            Intent data = new Intent();
-            data.putExtra("resumen", resumen);
-            data.putExtra("meGusta", swMeGusta.isChecked());
-            setResult(RESULT_OK, data);
+            Runnable alTerminar = () -> {
+                Intent data = new Intent();
+                data.putExtra("resumen", resumen);
+                data.putExtra("meGusta", swMeGusta.isChecked());
+                setResult(RESULT_OK, data);
 
-            Toast.makeText(Nueva.this, R.string.toast_publicada, Toast.LENGTH_SHORT).show();
-            finish();
+                Toast.makeText(Nueva.this, R.string.toast_publicada, Toast.LENGTH_SHORT).show();
+                finish();
+            };
+
+            if (barId != -1) {
+                GastroVoteRepositorio repositorio = new GastroVoteRepositorio(Nueva.this);
+                Resena resena = new Resena(
+                        barId,
+                        (int) puntuacion,
+                        calidad,
+                        tamano,
+                        descuentoEstudiante,
+                        comentario,
+                        System.currentTimeMillis()
+                );
+                repositorio.guardarResenaParaBar(barId, resena, alTerminar);
+            } else {
+                alTerminar.run();
+            }
         });
     }
 

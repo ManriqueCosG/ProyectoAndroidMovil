@@ -13,7 +13,12 @@ import java.util.List;
 
 public class BarAdapter extends RecyclerView.Adapter<BarAdapter.ViewHolder> {
 
+    public interface OnBarClickListener {
+        void onBarClick(Bar bar);
+    }
+
     private List<Bar> localDataSet;
+    private OnBarClickListener listener;
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
@@ -32,6 +37,11 @@ public class BarAdapter extends RecyclerView.Adapter<BarAdapter.ViewHolder> {
         localDataSet = dataSet;
     }
 
+    public BarAdapter(List<Bar> dataSet, OnBarClickListener listener) {
+        localDataSet = dataSet;
+        this.listener = listener;
+    }
+
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int viewType) {
 
@@ -48,6 +58,12 @@ public class BarAdapter extends RecyclerView.Adapter<BarAdapter.ViewHolder> {
 
         viewHolder.tvNombre.setText(bar.getNombre());
         viewHolder.tvTapa.setText(bar.getTapa());
+
+        viewHolder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onBarClick(bar);
+            }
+        });
     }
 
     @Override

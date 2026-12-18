@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.os.Handler; // IMPORTANTE: Handler de Android
 
 import com.example.examenut2_cosmanrique.database.clases.Bar;
+import com.example.examenut2_cosmanrique.database.clases.Resena;
 import com.example.examenut2_cosmanrique.database.dao.BarDao;
 import com.example.examenut2_cosmanrique.database.dao.LogroDao;
 import com.example.examenut2_cosmanrique.database.dao.ResenaDao;
@@ -50,7 +51,7 @@ public class GastroVoteRepositorio {
 
 
     // --------------------------------
-    // OPERACIONES CON BAR
+    // OPERACIONES CON BAR Y RESEÑA
     // --------------------------------
 
     // Método para obtener todos los bares.
@@ -88,19 +89,42 @@ public class GastroVoteRepositorio {
         });
     }
 
+    // Guarda una reseña para un bar existente y actualiza el bar a reseñado
+    public void guardarResenaParaBar(final int barId, final Resena resena, final Runnable alTerminar) {
+        executor.execute(() -> {
+            resena.barId = barId;
+            resenaDao.insertar(resena);
 
+            Bar bar = barDao.obtenerPorId(barId);
+            if (bar != null) {
+                bar.resenado = true;
+                barDao.actualizar(bar);
+            }
 
+            handler.post(alTerminar);
+        });
+    }
 
+    // Crea un bar nuevo y le asigna la reseña creada
+    public void crearBarConResena(final Bar bar, final Resena resena, final Runnable alTerminar) {
+        executor.execute(() -> {
+            long idGenerado = barDao.insert(bar);
+            bar.barId = (int) idGenerado;
+            bar.resenado = true;
+            barDao.actualizar(bar);
 
+            resena.barId = (int) idGenerado;
+            resenaDao.insertar(resena);
 
+            handler.post(alTerminar);
+        });
+    }
 
-
-
-
-
-
-
-
-
-
+    // Obtener bares con sus reseñas correspondientes
+    public void obtenerBaresConResenas(Consumer<List<BarConResenas>> callback) {
+        executor.execute(() -> {
+            List<BarConResenas> lista = barDao.obtenerBaresConResenas();
+            handler.post(() -> callback.accept(lista));
+        });
+    }
 }
