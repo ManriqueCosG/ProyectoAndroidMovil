@@ -24,6 +24,12 @@ import com.example.examenut2_cosmanrique.database.GastroVoteRepositorio;
 import com.example.examenut2_cosmanrique.database.clases.Bar;
 import com.example.examenut2_cosmanrique.database.clases.RutaR;
 
+import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
+import java.util.concurrent.TimeUnit;
+
 public class Inicio extends AppCompatActivity {
 
     private Toolbar toolbar;
@@ -66,6 +72,21 @@ public class Inicio extends AppCompatActivity {
                 (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
 
         repo = new GastroVoteRepositorio(this);
+
+        Constraints constraints = new Constraints.Builder()
+                .setRequiresBatteryNotLow(true)
+                .build();
+
+        PeriodicWorkRequest recordatorioWork =
+                new PeriodicWorkRequest.Builder(RecordatorioWorker.class, 1, TimeUnit.DAYS)
+                        .setConstraints(constraints)
+                        .build();
+
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                "RecordatorioRuta",
+                ExistingPeriodicWorkPolicy.KEEP,
+                recordatorioWork
+        );
     }
 
     @Override
@@ -75,90 +96,24 @@ public class Inicio extends AppCompatActivity {
         comprobarConexion();
         registrarCambiosConexion();
 
-        insertarElementosPrueba();
-
         SharedPreferences preferences = getSharedPreferences("MisAjustes", MODE_PRIVATE);
         String nombre = preferences.getString("nombre_usuario", "Lucía");
 
         tv1.setText("¡Hola, " + nombre + "!");
 
-        SharedPreferences progreso = getSharedPreferences("ProgresoRuta", MODE_PRIVATE);
-
-        String[] nombres = getResources().getStringArray(R.array.bar_nombres);
-        int totalBares = nombres.length;
-
-        int baresCompletados = 0;
-
-        for (int i = 0; i < totalBares; i++) {
-            if (progreso.getBoolean("bar_" + i, false)) {
-                baresCompletados++;
-            }
-        }
-
-        tvProgreso.setText("Ruta: " + baresCompletados + " de " + totalBares + " bares");
-
-        progresoRuta.setMax(totalBares);
-        progresoRuta.setProgress(baresCompletados);
+        repo.inicializarBaseDeDatosSiVacia(this, () -> {
+            repo.contarBaresResenados(baresCompletados -> {
+                repo.obtenerBares(listaBares -> {
+                    int totalBares = listaBares.size();
+                    tvProgreso.setText("Ruta: " + baresCompletados + " de " + totalBares + " bares");
+                    progresoRuta.setMax(totalBares);
+                    progresoRuta.setProgress(baresCompletados);
+                });
+            });
+        });
     }
 
-    public void insertarElementosPrueba() {
 
-        repo.insertarBar(new Bar("Bar El Gato", "Marinera",
-                        "Rosquilla with Russian salad and anchovy", "2.50 €", false, false),
-                new Runnable() {
-                    @Override
-                    public void run() { }
-                });
-
-        repo.insertarBar(new Bar("Bar La Plaza", "Patatas bravas",
-                        "Fried potatoes with homemade spicy sauce", "3.00 €", false, false),
-                new Runnable() {
-                    @Override
-                    public void run() { }
-                });
-
-        repo.insertarBar(new Bar("Bar Central", "Matrimonio",
-                        "Anchovy and vinegar-cured anchovy on bread", "2.80 €", false, false),
-                new Runnable() {
-                    @Override
-                    public void run() { }
-                });
-
-        repo.insertarBar(new Bar("Bar Deportivo", "Caballito",
-                        "Breaded and fried prawn", "2.50 €", false, false),
-                new Runnable() {
-                    @Override
-                    public void run() { }
-                });
-
-        repo.insertarBar(new Bar("Bar Avenida", "Zarangollo",
-                        "Scrambled courgette, onion and egg", "3.50 €", false, false),
-                new Runnable() {
-                    @Override
-                    public void run() { }
-                });
-
-        repo.insertarBar(new Bar("Bar Murcia", "Michirones",
-                        "Broad beans cooked with ham and chorizo", "4.00 €", false, false),
-                new Runnable() {
-                    @Override
-                    public void run() { }
-                });
-
-        repo.insertarBar(new Bar("Bar España", "Bicicleta",
-                        "Rosquilla with Russian salad", "2.00 €", false, false),
-                new Runnable() {
-                    @Override
-                    public void run() { }
-                });
-
-        repo.insertarBar(new Bar("Bar Nuevo", "Pulpo al horno",
-                        "Roasted octopus with olive oil and lemon", "4.50 €", false, false),
-                new Runnable() {
-                    @Override
-                    public void run() { }
-                });
-    }
 
     private void comprobarConexion() {
 
@@ -255,7 +210,19 @@ public class Inicio extends AppCompatActivity {
 
         int id = item.getItemId();
 
-        if (id == R.id.opcion_ajustes) {
+        if (id == R.id.opcion_mis_resenas) {
+            Intent intent = new Intent(Inicio.this, com.example.examenut2_cosmanrique.database.clases.MisResenas.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.opcion_favoritos) {
+            Intent intent = new Intent(Inicio.this, Favoritos.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.opcion_logros) {
+            Intent intent = new Intent(Inicio.this, com.example.examenut2_cosmanrique.database.clases.MisLogros.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.opcion_ajustes) {
 
             Intent intent = new Intent(Inicio.this, Ajustes.class);
             startActivity(intent);

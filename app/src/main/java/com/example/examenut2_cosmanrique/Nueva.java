@@ -37,6 +37,7 @@ public class Nueva extends AppCompatActivity {
     EditText etOpinion;
     Button btnLimpiar, btnPublicar;
 
+    int resenaId = -1;
     int barId = -1;
     String tapa = "";
     String precioStr = "0";
@@ -100,9 +101,38 @@ public class Nueva extends AppCompatActivity {
         btnPublicar = findViewById(R.id.btnPublicar);
 
         if (getIntent() != null) {
+            resenaId = getIntent().getIntExtra("resenaId", -1);
             barId = getIntent().getIntExtra("barId", -1);
             tapa = getIntent().getStringExtra("tapa");
             precioStr = getIntent().getStringExtra("precio");
+
+            if (resenaId != -1) {
+                int puntuacionIntent = getIntent().getIntExtra("puntuacion", 4);
+                int calidadIntent = getIntent().getIntExtra("calidad", 7);
+                String tamanoIntent = getIntent().getStringExtra("tamano");
+                String comentarioIntent = getIntent().getStringExtra("comentario");
+                boolean estudianteIntent = getIntent().getBooleanExtra("estudiante", false);
+                boolean meGustaIntent = getIntent().getBooleanExtra("meGusta", false);
+                String etiquetasIntent = getIntent().getStringExtra("etiquetas");
+
+                ratingBar.setRating(puntuacionIntent);
+                seekCalidad.setProgress(calidadIntent);
+                if (comentarioIntent != null) etOpinion.setText(comentarioIntent);
+                cbEstudiante.setChecked(estudianteIntent);
+                swMeGusta.setChecked(meGustaIntent);
+
+                if (etiquetasIntent != null) {
+                    cbVegetariana.setChecked(etiquetasIntent.contains("Vegetariana"));
+                    cbSinGluten.setChecked(etiquetasIntent.contains("Sin gluten"));
+                    cbPicante.setChecked(etiquetasIntent.contains("Picante"));
+                }
+
+                if (tamanoIntent != null) {
+                    if (tamanoIntent.contains("Tapa")) rgTamano.check(R.id.rbTapa);
+                    else if (tamanoIntent.contains("Ración")) rgTamano.check(R.id.rbRacion);
+                    else rgTamano.check(R.id.rbMedia);
+                }
+            }
         }
 
         if (tapa == null) tapa = "";
@@ -263,13 +293,32 @@ public class Nueva extends AppCompatActivity {
                 finish();
             };
 
-            if (barId != -1) {
+            if (resenaId != -1) {
                 GastroVoteRepositorio repositorio = new GastroVoteRepositorio(Nueva.this);
                 Resena resena = new Resena(
                         barId,
                         (int) puntuacion,
                         calidad,
                         tamano,
+                        precioFinal,
+                        etiquetas,
+                        swMeGusta.isChecked(),
+                        descuentoEstudiante,
+                        comentario,
+                        System.currentTimeMillis()
+                );
+                resena.resenaId = resenaId;
+                repositorio.actualizarResena(resena, alTerminar);
+            } else if (barId != -1) {
+                GastroVoteRepositorio repositorio = new GastroVoteRepositorio(Nueva.this);
+                Resena resena = new Resena(
+                        barId,
+                        (int) puntuacion,
+                        calidad,
+                        tamano,
+                        precioFinal,
+                        etiquetas,
+                        swMeGusta.isChecked(),
                         descuentoEstudiante,
                         comentario,
                         System.currentTimeMillis()

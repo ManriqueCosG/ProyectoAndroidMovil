@@ -24,12 +24,16 @@ public class BarAdapter extends RecyclerView.Adapter<BarAdapter.ViewHolder> {
 
         TextView tvNombre;
         TextView tvTapa;
+        TextView btnFavorito;
+        TextView txtValoracionProducto;
 
         public ViewHolder(View view) {
             super(view);
 
             tvNombre = view.findViewById(R.id.txtNombreProducto);
             tvTapa = view.findViewById(R.id.txtDescripcionProducto);
+            btnFavorito = view.findViewById(R.id.btnFavorito);
+            txtValoracionProducto = view.findViewById(R.id.txtValoracionProducto);
         }
     }
 
@@ -58,6 +62,9 @@ public class BarAdapter extends RecyclerView.Adapter<BarAdapter.ViewHolder> {
 
         viewHolder.tvNombre.setText(bar.getNombre());
         viewHolder.tvTapa.setText(bar.getTapa());
+
+        viewHolder.btnFavorito.setVisibility(bar.favorito ? View.VISIBLE : View.GONE);
+        viewHolder.txtValoracionProducto.setVisibility(bar.resenado ? View.VISIBLE : View.GONE);
 
         viewHolder.itemView.setOnClickListener(v -> {
             if (listener != null) {

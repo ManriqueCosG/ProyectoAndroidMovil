@@ -54,5 +54,12 @@ public class Ajustes extends AppCompatActivity {
             Toast.makeText(this, "Ajustes guardados", Toast.LENGTH_SHORT).show();
             finish();
         });
+
+        Button btnProbarRecordatorio = findViewById(R.id.btnProbarRecordatorio);
+        btnProbarRecordatorio.setOnClickListener(v -> {
+            androidx.work.OneTimeWorkRequest testRequest = new androidx.work.OneTimeWorkRequest.Builder(RecordatorioWorker.class).build();
+            androidx.work.WorkManager.getInstance(this).enqueue(testRequest);
+            Toast.makeText(this, "Recordatorio de prueba lanzado", Toast.LENGTH_SHORT).show();
+        });
     }
 }

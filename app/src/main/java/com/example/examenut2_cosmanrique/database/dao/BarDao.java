@@ -1,6 +1,5 @@
 package com.example.examenut2_cosmanrique.database.dao;
 
-
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -16,22 +15,42 @@ import java.util.List;
 
 @Dao
 public interface BarDao {
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    public void insertBar(Bar... bars);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    public long insert(Bar bar);
+    void insertBar(Bar... bars);
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    long insert(Bar bar);
 
     @Update
-    public void actualizar (Bar... bars);
+    void actualizar(Bar... bars);
+
     @Delete
-    public void deleteUsers(Bar... users);
-    @Query("Select * from bares")
+    void eliminar(Bar... bars);
+
+    @Query("SELECT * FROM bares")
     List<Bar> obtenerTodos();
-    @Query("Select * from bares where barId =:id")
+
+    @Query("SELECT * FROM bares WHERE barId = :id")
     Bar obtenerPorId(int id);
+
+    @Query("SELECT * FROM bares WHERE favorito = 1")
+    List<Bar> obtenerFavoritos();
+
+    @Query("SELECT COUNT(*) FROM bares")
+    int contarBares();
+
+    @Query("SELECT COUNT(*) FROM bares WHERE favorito = 1")
+    int contarFavoritos();
+
+    @Query("UPDATE bares SET favorito = :favorito WHERE barId = :barId")
+    void actualizarFavorito(int barId, boolean favorito);
+
     @Transaction
     @Query("SELECT * FROM bares")
     List<BarConResenas> obtenerBaresConResenas();
 
+    @Transaction
+    @Query("SELECT * FROM bares WHERE barId = :id")
+    BarConResenas obtenerBarConResenasPorId(int id);
 }

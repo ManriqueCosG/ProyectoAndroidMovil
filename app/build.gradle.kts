@@ -39,6 +39,7 @@ dependencies {
     val roomVersion = "2.8.5"
     implementation("androidx.room:room-runtime:$roomVersion")
     annotationProcessor("androidx.room:room-compiler:$roomVersion")
+    implementation("androidx.work:work-runtime:2.10.0")
 
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)

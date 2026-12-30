@@ -19,7 +19,7 @@ import com.example.examenut2_cosmanrique.database.dao.ResenaDao;
                 Resena.class,
                 Logro.class
         },
-        version = 1
+        version = 2
 )
 public abstract class GastroVoteDatabase extends RoomDatabase {
 
@@ -41,7 +41,9 @@ public abstract class GastroVoteDatabase extends RoomDatabase {
                             context.getApplicationContext(),
                             GastroVoteDatabase.class,
                             "gastrovote_database"
-                    ).build();
+                    )
+                    .fallbackToDestructiveMigration()
+                    .build();
 
                 }
             }

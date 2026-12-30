@@ -11,13 +11,19 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.examenut2_cosmanrique.database.BarConResenas;
+import com.example.examenut2_cosmanrique.database.GastroVoteRepositorio;
+import com.example.examenut2_cosmanrique.database.clases.Bar;
+import com.example.examenut2_cosmanrique.database.clases.Resena;
+
 public class Ficha extends AppCompatActivity {
 
-    // ELEMENTOS DE LA INTERFAZ
     TextView tvNombre;
     TextView tvDescripcion;
     TextView tvPrecio;
+    TextView tvValoracion;
     TextView tvResumen;
+    TextView btnFavorito;
 
     Button btnLlamar;
     Button btnWeb;
@@ -25,28 +31,18 @@ public class Ficha extends AppCompatActivity {
     Button btnCompartir;
     Button btnEscribirResena;
 
-    int position = -1;
-    boolean resenado = false;
-    boolean meGusta = false;
+    int barId = -1;
+    String tapaStr = "";
+    String precioStr = "";
+    String telefonoStr = "912345678";
+    String webStr = "https://www.google.com";
+
+    GastroVoteRepositorio repositorio;
 
     private final ActivityResultLauncher<Intent> resenaLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    String resumen = result.getData().getStringExtra("resumen");
-                    boolean nuevoMeGusta = result.getData().getBooleanExtra("meGusta", false);
-
-                    if (resumen != null) {
-                        tvResumen.setText(resumen);
-                    }
-
-                    resenado = true;
-                    meGusta = nuevoMeGusta;
-
-                    Intent resultIntent = new Intent();
-                    resultIntent.putExtra("position", position);
-                    resultIntent.putExtra("resenado", resenado);
-                    resultIntent.putExtra("meGusta", meGusta);
-                    setResult(RESULT_OK, resultIntent);
+                if (result.getResultCode() == RESULT_OK) {
+                    cargarDatosDesdeBD();
                 }
             });
 
@@ -56,10 +52,14 @@ public class Ficha extends AppCompatActivity {
 
         setContentView(R.layout.activity_ficha);
 
+        repositorio = new GastroVoteRepositorio(this);
+
         tvNombre = findViewById(R.id.txtNombreProducto);
         tvDescripcion = findViewById(R.id.txtDescripcionProducto);
         tvPrecio = findViewById(R.id.txtPrecioProducto);
+        tvValoracion = findViewById(R.id.txtValoracionProducto);
         tvResumen = findViewById(R.id.textView);
+        btnFavorito = findViewById(R.id.btnFavorito);
 
         btnLlamar = findViewById(R.id.btnLlamar);
         btnWeb = findViewById(R.id.btnWeb);
@@ -67,21 +67,21 @@ public class Ficha extends AppCompatActivity {
         btnCompartir = findViewById(R.id.btnCompartir);
         btnEscribirResena = findViewById(R.id.btnEscribirResena);
 
-        position = getIntent().getIntExtra("position", -1);
-        String nombre = getIntent().getStringExtra("nombre");
-        String tapa = getIntent().getStringExtra("tapa");
-        String descripcion = getIntent().getStringExtra("descripcion");
-        String precio = getIntent().getStringExtra("precio");
-        resenado = getIntent().getBooleanExtra("resenado", false);
-        meGusta = getIntent().getBooleanExtra("meGusta", false);
+        barId = getIntent().getIntExtra("barId", -1);
+        String nombreExtra = getIntent().getStringExtra("nombre");
+        tapaStr = getIntent().getStringExtra("tapa");
+        String descripcionExtra = getIntent().getStringExtra("descripcion");
+        precioStr = getIntent().getStringExtra("precio");
 
-        tvNombre.setText(nombre);
-        tvDescripcion.setText(descripcion);
-        tvPrecio.setText(precio);
+        if (nombreExtra != null) tvNombre.setText(nombreExtra);
+        if (descripcionExtra != null) tvDescripcion.setText(descripcionExtra);
+        if (precioStr != null) tvPrecio.setText(precioStr);
+
+        cargarDatosDesdeBD();
 
         btnLlamar.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_DIAL);
-            intent.setData(Uri.parse("tel:912345678"));
+            intent.setData(Uri.parse("tel:" + (telefonoStr != null ? telefonoStr : "912345678")));
 
             if (intent.resolveActivity(getPackageManager()) != null) {
                 startActivity(intent);
@@ -91,7 +91,7 @@ public class Ficha extends AppCompatActivity {
         });
 
         btnWeb.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com"));
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(webStr != null ? webStr : "https://www.google.com"));
 
             if (intent.resolveActivity(getPackageManager()) != null) {
                 startActivity(intent);
@@ -101,7 +101,7 @@ public class Ficha extends AppCompatActivity {
         });
 
         btnComoLlegar.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=Madrid"));
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(tvNombre.getText().toString())));
 
             if (intent.resolveActivity(getPackageManager()) != null) {
                 startActivity(intent);
@@ -113,7 +113,7 @@ public class Ficha extends AppCompatActivity {
         btnCompartir.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("text/plain");
-            intent.putExtra(Intent.EXTRA_TEXT, "¡Echa un vistazo al bar " + nombre + "!");
+            intent.putExtra(Intent.EXTRA_TEXT, "¡Echa un vistazo al bar " + tvNombre.getText() + "!");
 
             Intent chooser = Intent.createChooser(intent, "Compartir con...");
 
@@ -126,10 +126,71 @@ public class Ficha extends AppCompatActivity {
 
         btnEscribirResena.setOnClickListener(v -> {
             Intent intent = new Intent(Ficha.this, Nueva.class);
-            intent.putExtra("tapa", tapa);
-            intent.putExtra("precio", precio);
+            intent.putExtra("barId", barId);
+            intent.putExtra("tapa", tapaStr);
+            intent.putExtra("precio", precioStr);
             resenaLauncher.launch(intent);
         });
+    }
 
+    private void cargarDatosDesdeBD() {
+        if (barId == -1) return;
+
+        repositorio.obtenerBarConResenasPorId(barId, barConResenas -> {
+            if (barConResenas != null && barConResenas.bar != null) {
+                Bar bar = barConResenas.bar;
+                tvNombre.setText(bar.nombre);
+                tvDescripcion.setText(bar.descripcion);
+                tvPrecio.setText(bar.precio);
+                if (bar.telefono != null && !bar.telefono.isEmpty()) telefonoStr = bar.telefono;
+                if (bar.web != null && !bar.web.isEmpty()) webStr = bar.web;
+
+                btnFavorito.setText(bar.favorito ? "♥" : "♡");
+
+                repositorio.obtenerPuntuacionMedia(barId, media -> {
+                    if (media != null && media > 0) {
+                        tvValoracion.setText(String.format(java.util.Locale.getDefault(), "★ %.1f", media));
+                    } else {
+                        tvValoracion.setText("Sin valorar");
+                    }
+                });
+
+                if (barConResenas.resenas != null && !barConResenas.resenas.isEmpty()) {
+                    StringBuilder sb = new StringBuilder();
+                    java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.getDefault());
+
+                    for (int i = 0; i < barConResenas.resenas.size(); i++) {
+                        Resena r = barConResenas.resenas.get(i);
+                        sb.append("Reseña ").append(i + 1).append("\n");
+                        sb.append(" Puntuación: ").append(r.puntuacion).append("/5\n");
+                        sb.append(" Calidad: ").append(r.calidad).append("/10\n");
+
+                        if (r.tamano != null && !r.tamano.isEmpty()) {
+                            sb.append(" Tamaño: ").append(r.tamano).append("\n");
+                        }
+                        if (r.precioFinal > 0) {
+                            sb.append(String.format(java.util.Locale.getDefault(), " Precio final: %.2f €\n", r.precioFinal));
+                        }
+                        sb.append(" Estudiante: ").append(r.estudiante ? "Sí (10% desc.)" : "No").append("\n");
+                        sb.append("️ Me gusta: ").append(r.meGusta ? "Sí" : "No").append("\n");
+
+                        if (r.etiquetas != null && !r.etiquetas.isEmpty()) {
+                            sb.append(" Etiquetas: ").append(r.etiquetas).append("\n");
+                        }
+
+                        sb.append(" Comentario: ").append(r.comentario != null ? r.comentario : "Sin comentario").append("\n");
+
+                        if (r.fecha > 0) {
+                            sb.append(" Fecha: ").append(sdf.format(new java.util.Date(r.fecha))).append("\n");
+                        }
+
+                        sb.append("----------------------------\n");
+                    }
+                    tvResumen.setText(sb.toString().trim());
+                } else {
+                    tvResumen.setText("Aún no hay reseñas para este bar.");
+                }
+            }
+        });
     }
 }

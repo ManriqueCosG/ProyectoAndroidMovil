@@ -13,24 +13,39 @@ public class Bar {
     public String tapa;
     public String descripcion;
     public String precio;
+    public String direccion;
+    public String telefono;
+    public String web;
     public boolean resenado;
-    public boolean meGusta;
+    public boolean favorito;
 
     public Bar() {
-
     }
 
-    // Constructor para crear bares desde nuestra aplicación
     @Ignore
     public Bar(String nombre, String tapa, String descripcion,
-               String precio, boolean resenado, boolean meGusta) {
-
+               String precio, boolean resenado, boolean favorito) {
         this.nombre = nombre;
         this.tapa = tapa;
         this.descripcion = descripcion;
         this.precio = precio;
         this.resenado = resenado;
-        this.meGusta = meGusta;
+        this.favorito = favorito;
+    }
+
+    @Ignore
+    public Bar(int barId, String nombre, String tapa, String descripcion,
+               String precio, String direccion, String telefono, String web, boolean favorito) {
+        this.barId = barId;
+        this.nombre = nombre;
+        this.tapa = tapa;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.direccion = direccion;
+        this.telefono = telefono;
+        this.web = web;
+        this.resenado = false;
+        this.favorito = favorito;
     }
 
     public String getNombre() {
@@ -47,5 +62,17 @@ public class Bar {
 
     public String getPrecio() {
         return precio;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public String getWeb() {
+        return web;
     }
 }

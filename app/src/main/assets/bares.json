@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Taberna La Marinera",
+    "tapa": "Marinera",
+    "descripcion": "Rosquilla con ensaladilla rusa y anchoa",
+    "precio": 2.50,
+    "direccion": "Plaza de las Flores",
+    "telefono": "968000001",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 2,
+    "nombre": "El Rincón Huertano",
+    "tapa": "Patatas bravas",
+    "descripcion": "Patatas fritas con salsa picante casera",
+    "precio": 3.00,
+    "direccion": "Calle Gran Vía 12",
+    "telefono": "968000002",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 3,
+    "nombre": "Bar Los Claveles",
+    "tapa": "Matrimonio",
+    "descripcion": "Anchoa y boquerón en vinagre sobre pan",
+    "precio": 2.80,
+    "direccion": "Calle Trapería 5",
+    "telefono": "968000003",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 4,
+    "nombre": "Cervecería El Puerto",
+    "tapa": "Caballito",
+    "descripcion": "Gamba rebozada y frita",
+    "precio": 2.50,
+    "direccion": "Plaza San Juan 8",
+    "telefono": "968000004",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 5,
+    "nombre": "Mesón El Segura",
+    "tapa": "Zarangollo",
+    "descripcion": "Revuelto de calabacín, cebolla y huevo",
+    "precio": 3.50,
+    "direccion": "Avenida Constitución 14",
+    "telefono": "968000005",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 6,
+    "nombre": "Bodega Murcia",
+    "tapa": "Michirones",
+    "descripcion": "Habas secas cocinadas con jamón y chorizo",
+    "precio": 4.00,
+    "direccion": "Calle Platería 20",
+    "telefono": "968000006",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 7,
+    "nombre": "La Tapica de España",
+    "tapa": "Bicicleta",
+    "descripcion": "Rosquilla con ensaladilla rusa",
+    "precio": 2.00,
+    "direccion": "Plaza Belluga 2",
+    "telefono": "968000007",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 8,
+    "nombre": "Bar Nuevo Sol",
+    "tapa": "Pulpo al horno",
+    "descripcion": "Pulpo asado con aceite de oliva y limón",
+    "precio": 4.50,
+    "direccion": "Calle Alfonso X 10",
+    "telefono": "968000008",
+    "web": "https://www.murciaturistica.es"
+  }
+]

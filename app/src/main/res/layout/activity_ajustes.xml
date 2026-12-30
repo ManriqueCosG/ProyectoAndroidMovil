@@ -97,6 +97,14 @@
                 android:layout_marginTop="24dp"
                 android:text="GUARDAR AJUSTES" />
 
+            <Button
+                android:id="@+id/btnProbarRecordatorio"
+                style="@style/EstiloBotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="12dp"
+                android:text="PROBAR RECORDATORIO" />
+
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

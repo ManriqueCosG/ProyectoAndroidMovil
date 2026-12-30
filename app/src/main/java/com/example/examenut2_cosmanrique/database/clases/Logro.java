@@ -1,8 +1,8 @@
 package com.example.examenut2_cosmanrique.database.clases;
 
 import androidx.room.Entity;
-import androidx.room.PrimaryKey;
 import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
 
 @Entity(tableName = "logros")
 public class Logro {
@@ -12,20 +12,25 @@ public class Logro {
 
     public String nombre;
     public String descripcion;
-    public boolean desbloqueado;
+    public boolean conseguido;
+    public long fecha;
 
-    // Constructor vacío para Room
     public Logro() {
     }
 
-    // Constructor para crear logros
     @Ignore
-    public Logro(String nombre, String descripcion,
-                 boolean desbloqueado) {
-
+    public Logro(String nombre, String descripcion, boolean conseguido) {
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.desbloqueado = desbloqueado;
+        this.conseguido = conseguido;
+        this.fecha = 0;
+    }
+
+    @Ignore
+    public Logro(String nombre, String descripcion, boolean conseguido, long fecha) {
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.conseguido = conseguido;
+        this.fecha = fecha;
     }
 }
-
