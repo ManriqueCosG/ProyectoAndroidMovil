@@ -9,7 +9,7 @@
     android:layout_height="match_parent"
     android:background="@color/fondo_app"
 
-    android:padding="20dp">
+    >
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
@@ -22,7 +22,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="La ruta"
+            android:text="Ficha de ruta"
             android:textColor="@android:color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -117,7 +117,7 @@
         android:columnCount="2"
         android:orientation="horizontal"
         android:rowCount="2"
-
+        android:padding="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.533"
         app:layout_constraintStart_toStartOf="parent"
@@ -131,7 +131,10 @@
             android:layout_rowWeight="1"
             android:layout_column="0"
             android:layout_columnWeight="1"
-            android:text="LLAMAR" />
+            android:text="LLAMAR"
+
+            style="@style/brojo"
+            />
 
         <Button
             android:id="@+id/btnWeb"
@@ -141,7 +144,10 @@
             android:layout_rowWeight="1"
             android:layout_column="1"
             android:layout_columnWeight="1"
-            android:text="WEB" />
+            android:text="WEB"
+
+            style="@style/brojo"
+            />
 
         <Button
             android:id="@+id/btnComoLlegar"
@@ -151,7 +157,9 @@
             android:layout_rowWeight="1"
             android:layout_column="0"
             android:layout_columnWeight="1"
-            android:text="COMO LLEGAR" />
+            android:text="COMO LLEGAR"
+            style="@style/brojo"
+            />
 
         <Button
             android:id="@+id/btnCompartir"
@@ -161,7 +169,10 @@
             android:layout_rowWeight="1"
             android:layout_column="1"
             android:layout_columnWeight="1"
-            android:text="COMPARTIR" />
+            android:text="COMPARTIR"
+
+            style="@style/brojo"
+            />
 
     </GridLayout>
 
@@ -213,13 +224,15 @@
     <Button
         android:id="@+id/btnEscribirResena"
         style="@style/brojo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="366dp"
+        android:layout_height="46dp"
         android:layout_marginTop="44dp"
         android:text="Escribir reseña"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.488"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cardResumen" />
+        app:layout_constraintTop_toBottomOf="@+id/cardResumen"
+
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

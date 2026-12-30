@@ -91,7 +91,8 @@
 
             <Button
                 android:id="@+id/btnGuardarAjustes"
-                style="@style/EstiloBotonPrincipal"
+                style="@style/brojo"
+
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:layout_marginTop="24dp"
@@ -99,7 +100,8 @@
 
             <Button
                 android:id="@+id/btnProbarRecordatorio"
-                style="@style/EstiloBotonPrincipal"
+                style="@style/brojo"
+
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:layout_marginTop="12dp"

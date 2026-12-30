@@ -1,7 +1,10 @@
 package com.example.examenut2_cosmanrique;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -10,6 +13,9 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 
 import com.example.examenut2_cosmanrique.database.BarConResenas;
 import com.example.examenut2_cosmanrique.database.GastroVoteRepositorio;
@@ -43,6 +49,7 @@ public class Ficha extends AppCompatActivity {
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == RESULT_OK) {
                     cargarDatosDesdeBD();
+                    comprobarYNotificarRuta();
                 }
             });
 
@@ -192,5 +199,43 @@ public class Ficha extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    private void comprobarYNotificarRuta() {
+        SharedPreferences preferences = getSharedPreferences("MisAjustes", MODE_PRIVATE);
+        boolean notifActivadas = preferences.getBoolean("notificaciones", true);
+        if (!notifActivadas) return;
+
+        repositorio.obtenerBares(listaBares -> {
+            repositorio.contarBaresResenados(contadorResenados -> {
+                int total = listaBares.size();
+                lanzarNotificacion("¡Reseña publicada!", "Llevas " + contadorResenados + " de " + total + " bares", 1);
+                if (contadorResenados == total && total > 0) {
+                    lanzarNotificacion("¡Ruta completada!", "¡Enhorabuena! Has completado todos los bares de la ruta.", 2);
+                }
+            });
+        });
+    }
+
+    private void lanzarNotificacion(String titulo, String texto, int notificationId) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+        }
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "canal_gastrovote")
+                .setSmallIcon(R.drawable.icono_gastrovote)
+                .setContentTitle(titulo)
+                .setContentText(texto)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(texto))
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setAutoCancel(true);
+
+        NotificationManagerCompat notificationManager = NotificationManagerCompat.from(this);
+        try {
+            notificationManager.notify(notificationId, builder.build());
+        } catch (SecurityException ignored) {}
     }
 }
